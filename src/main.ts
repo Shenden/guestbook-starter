@@ -31,4 +31,4 @@ if (form && nameInput && messageInput) {
 
 //render guestbook entries
 
-renderEntries();
+//renderEntries();

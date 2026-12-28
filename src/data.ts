@@ -10,8 +10,8 @@ export function getEntries() {
 
 // validation
 
-export function validateEntry(author: string, message: string): string | null {
-  if (!author.trim() || !message.trim()) {
+export function validateEntry(name: string, message: string): string | null {
+  if (!name.trim() || !message.trim()) {
     return "You can't leave name & message fields empty!";
   }
 
@@ -21,10 +21,10 @@ export function validateEntry(author: string, message: string): string | null {
 // add new goestbook entry
 
 export function addNewEntry(
-  author: string,
+  name: string,
   message: string,
 ): Entry | undefined {
-  const validateError = validateEntry(author, message);
+  const validateError = validateEntry(name, message);
 
   if (validateError !== null) {
     //console.log(validateError);
@@ -33,7 +33,7 @@ export function addNewEntry(
 
   const newEntry = {
     id: crypto.randomUUID(),
-    author: author.trim(),
+    author: name.trim(),
     message,
     date: new Date().toISOString(),
   };
