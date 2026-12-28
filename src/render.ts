@@ -38,7 +38,7 @@ export function renderEntries(): void {
     //delete button
 
     const deleteEntryButton = document.createElement("button");
-    deleteEntryButton.classList.add("delete-btn");
+    deleteEntryButton.classList.add("delete-btn", "button");
     deleteEntryButton.textContent = "Delete post";
 
     deleteEntryButton.addEventListener("click", () => {
@@ -47,7 +47,7 @@ export function renderEntries(): void {
     });
 
     entryHeader.textContent = `${entry.author}`;
-    entryDate.textContent = `${formattedDate}`;
+    entryDate.textContent = `Posted: ${formattedDate}`;
     entryMessage.textContent = `${entry.message}`;
 
     entryListElement.append(entryItem);
