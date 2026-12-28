@@ -110,7 +110,8 @@ textarea {
   color: white;
   background: #245c43;
 }
-.button-primary:hover {
+.button-primary,
+.delete-btn:hover {
   background: #194632;
 }
 .button-danger {

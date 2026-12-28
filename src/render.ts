@@ -39,7 +39,7 @@ export function renderEntries(): void {
 
     const deleteEntryButton = document.createElement("button");
     deleteEntryButton.classList.add("delete-btn", "button");
-    deleteEntryButton.textContent = "Delete post";
+    deleteEntryButton.textContent = "Delete message";
 
     deleteEntryButton.addEventListener("click", () => {
       deleteEntry(entry.id);
@@ -53,4 +53,14 @@ export function renderEntries(): void {
     entryListElement.append(entryItem);
     entryItem.append(entryHeader, entryDate, entryMessage, deleteEntryButton);
   });
+}
+
+// Show form errors
+export function showFormError(message: string): void {
+
+    const errorElement = document.querySelector<HTMLFormElement>("#form-error");
+    
+    if (errorElement) {
+        errorElement.textContent = message;
+    }
 }
