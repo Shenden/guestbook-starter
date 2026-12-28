@@ -1,34 +1,6 @@
 import { Entry } from "./types";
 
-const entries: Entry[] = [
-  {
-    id: crypto.randomUUID(),
-    author: "Andre",
-    message: "testing adding posts",
-    date: new Date().toISOString(),
-  },
-
-    {
-    id: crypto.randomUUID(),
-    author: "Shenden",
-    message: "Hi, hello world!",
-    date: new Date().toISOString(),
-  },
-      {
-    id: crypto.randomUUID(),
-    author: "RZA",
-    message: "Hi, IO am wu tang clan!",
-    date: new Date().toISOString(),
-  },
-
-      {
-    id: crypto.randomUUID(),
-    author: "Nas",
-    message: "If I ruled the world!",
-    date: new Date().toISOString(),
-  },
-  
-];
+const entries: Entry[] = [];
 
 // return entries
 
