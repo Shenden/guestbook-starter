@@ -7,6 +7,13 @@ const entries: Entry[] = [
     message: "testing adding posts",
     date: new Date().toISOString(),
   },
+
+    {
+    id: crypto.randomUUID(),
+    author: "Shenden",
+    message: "Hi, hello world!",
+    date: new Date().toISOString(),
+  },
 ];
 
 // return entries
@@ -23,7 +30,7 @@ export function addNewEntry(
 ): Entry | undefined {
   const newEntry = {
     id: crypto.randomUUID(),
-    author,
+    author: author.trim(),
     message,
     date: new Date().toISOString(),
   };
