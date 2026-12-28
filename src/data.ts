@@ -4,7 +4,7 @@ const entries: Entry[] = [];
 
 // return entries
 
-export function getEntries() {
+export function getEntries() : Entry[] {
   return entries;
 }
 
