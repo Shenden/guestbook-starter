@@ -7,5 +7,6 @@ if (form) {
         e.preventDefault();
         console.log("submit button clicked");
         console.log(addNewEntry("Andre", "hello"));
+        form.reset();
     });
 }
