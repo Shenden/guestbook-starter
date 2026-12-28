@@ -1,0 +1,1 @@
+import { getEntries } from "./data";
