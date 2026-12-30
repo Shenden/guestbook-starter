@@ -79,7 +79,7 @@ export function saveEntries(): void {
     localStorage.setItem(STORAGE_KEY, json);
 
   } catch (error) {
-    console.log("omething went wrong", error);
+    console.log("Something went wrong", error);
   }
 }
 

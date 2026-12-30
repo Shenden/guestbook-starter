@@ -25,6 +25,7 @@ export function renderEntries(): void {
   }
 
   //handle empty state depending on entries array count
+  //if entriesCount is bigger than 0, keep emptyStateElement hidden
 
   if (emptyStateElement) {
     emptyStateElement.hidden = entriesCount > 0;
