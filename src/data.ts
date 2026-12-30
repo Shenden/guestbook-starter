@@ -1,10 +1,15 @@
+import { showFormError } from "./render";
 import { Entry } from "./types";
 
-const entries: Entry[] = [];
+// LocalStorage key
+
+const STORAGE_KEY = "Entries";
+
+export const entries: Entry[] = [];
 
 // return entries
 
-export function getEntries() : Entry[] {
+export function getEntries(): Entry[] {
   return entries;
 }
 
@@ -20,10 +25,7 @@ export function validateEntry(name: string, message: string): string | null {
 
 // add new goestbook entry
 
-export function addNewEntry(
-  name: string,
-  message: string,
-): Entry | undefined {
+export function addNewEntry(name: string, message: string): Entry | undefined {
   const validateError = validateEntry(name, message);
 
   if (validateError !== null) {
@@ -39,6 +41,9 @@ export function addNewEntry(
   };
 
   entries.push(newEntry);
+
+  // Save pushed new entry to localstorage
+  saveEntries();
   return newEntry;
 }
 
@@ -56,10 +61,42 @@ export function deleteEntry(id: string): string {
 
   //if entry
   entries.splice(index, 1);
+  // save to localstorage
+  saveEntries();
   return "Entry was deleted";
 }
 
 //return the nunber of entries
 export function getEntriesCount(entryItem: Entry[] = entries): number {
   return entryItem.length;
+}
+
+// Save entry data
+
+export function saveEntries(): boolean {
+  try {
+    const json = JSON.stringify(entries);
+    localStorage.setItem(STORAGE_KEY, json);
+    return true;
+  } catch (error) {
+    console.log(`something went wrong, ${error}`);
+    return false;
+  }
+}
+
+// Load saved localStoragew data
+export function loadEntries(): Entry[] {
+  try {
+    const savedEntries = localStorage.getItem(STORAGE_KEY);
+
+    if (savedEntries === null) {
+      return [];
+    }
+    const parsedEntries = JSON.parse(savedEntries);
+
+    return parsedEntries;
+  } catch (error) {
+    console.log("could not load entries", error);
+    return [];
+  }
 }

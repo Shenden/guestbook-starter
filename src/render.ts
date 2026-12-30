@@ -1,4 +1,9 @@
-import { getEntries, deleteEntry, getEntriesCount } from "./data.js";
+import {
+  getEntries,
+  deleteEntry,
+  getEntriesCount,
+  saveEntries,
+} from "./data.js";
 
 export function renderEntries(): void {
   const entryListElement =
@@ -57,10 +62,9 @@ export function renderEntries(): void {
 
 // Show form errors
 export function showFormError(message: string): void {
+  const errorElement = document.querySelector<HTMLFormElement>("#form-error");
 
-    const errorElement = document.querySelector<HTMLFormElement>("#form-error");
-    
-    if (errorElement) {
-        errorElement.textContent = message;
-    }
+  if (errorElement) {
+    errorElement.textContent = message;
+  }
 }

@@ -1,4 +1,4 @@
-import { validateEntry, addNewEntry } from "./data.js";
+import { validateEntry, addNewEntry, loadEntries, entries } from "./data.js";
 import { renderEntries, showFormError } from "./render.js";
 
 const form = document.querySelector<HTMLFormElement>("#guestbook-form");
@@ -29,6 +29,8 @@ if (form && nameInput && messageInput) {
   });
 }
 
-//render guestbook entries
+entries.push(...loadEntries());
 
-//renderEntries();
+//render saved guestbook entries
+
+renderEntries();
