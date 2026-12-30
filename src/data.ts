@@ -73,14 +73,13 @@ export function getEntriesCount(entryItem: Entry[] = entries): number {
 
 // Save entry data
 
-export function saveEntries(): boolean {
+export function saveEntries(): void {
   try {
     const json = JSON.stringify(entries);
     localStorage.setItem(STORAGE_KEY, json);
-    return true;
+
   } catch (error) {
     console.log(`something went wrong, ${error}`);
-    return false;
   }
 }
 
