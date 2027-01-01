@@ -1,4 +1,3 @@
-import { showFormError } from "./render";
 import { Entry } from "./types";
 
 // LocalStorage key
